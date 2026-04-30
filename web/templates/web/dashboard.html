@@ -1,0 +1,21 @@
+{% extends "web/base.html" %}
+{% block title %}Panel · OmegaTmPro{% endblock %}
+{% block heading %}Panel principal{% endblock %}
+{% block content %}
+<section class="dashboard-grid">
+  <a class="stat-card" href="{% url 'web:mailbox' 'entrada' %}">
+    <span>Entrada</span><strong>{{ inbox_count }}/5</strong><small>{{ unread_count }} no leídos</small>
+  </a>
+  <a class="stat-card" href="{% url 'web:mailbox' 'salida' %}">
+    <span>Salida</span><strong>{{ outbox_count }}/5</strong><small>Correos enviados activos</small>
+  </a>
+  <a class="stat-card accent" href="{% url 'web:compose' %}">
+    <span>Acción</span><strong>+</strong><small>Redactar correo</small>
+  </a>
+</section>
+
+<section class="card large-card">
+  <h2>Reglas activas</h2>
+  <p>El backend gRPC valida existencia del receptor, capacidad de bandejas, estado de lectura y permisos de eliminación. Django únicamente muestra la interfaz y consume el servicio.</p>
+</section>
+{% endblock %}

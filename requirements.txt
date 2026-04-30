@@ -1,0 +1,6 @@
+Django>=5.2,<5.3
+grpcio>=1.71.0,<2.0
+grpcio-tools>=1.71.0,<2.0
+protobuf>=5.29.0,<6.0
+pytest>=8.3,<9.0
+python-dotenv>=1.0,<2.0

@@ -1,0 +1,15 @@
+{% extends "web/base.html" %}
+{% block title %}Registro · OmegaTmPro{% endblock %}
+{% block heading %}Registrar usuario{% endblock %}
+{% block content %}
+<section class="form-card narrow">
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    {% for field in form %}
+      <label>{{ field.label }}{{ field }}{% if field.help_text %}<small>{{ field.help_text }}</small>{% endif %}{{ field.errors }}</label>
+    {% endfor %}
+    <button class="btn btn-primary" type="submit">Crear cuenta</button>
+  </form>
+</section>
+{% endblock %}

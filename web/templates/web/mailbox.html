@@ -1,0 +1,28 @@
+{% extends "web/base.html" %}
+{% block title %}Bandeja {{ kind }} · OmegaTmPro{% endblock %}
+{% block heading %}Bandeja de {{ kind }}{% endblock %}
+{% block content %}
+<section class="toolbar">
+  <a class="btn btn-secondary" href="{% url 'web:dashboard' %}">Volver</a>
+  <a class="btn btn-primary" href="{% url 'web:compose' %}">Redactar</a>
+</section>
+
+<section class="mail-list">
+  {% if emails %}
+    {% for mail in emails %}
+      <article class="mail-row {% if kind == 'entrada' and not mail.leido %}unread{% endif %}">
+        <a href="{% url 'web:read_mail' kind mail.idCorreo %}">
+          <div>
+            <strong>{{ mail.asunto }}</strong>
+            <span>{% if kind == 'entrada' %}De: {{ mail.remitente }}{% else %}Para: {{ mail.destinatario }}{% endif %}</span>
+          </div>
+          <small>{{ mail.fecha }}</small>
+          {% if kind == 'entrada' %}<em>{% if mail.leido %}Leído{% else %}No leído{% endif %}</em>{% endif %}
+        </a>
+      </article>
+    {% endfor %}
+  {% else %}
+    <div class="empty-state">No hay correos en esta bandeja.</div>
+  {% endif %}
+</section>
+{% endblock %}

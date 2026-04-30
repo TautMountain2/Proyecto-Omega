@@ -1,0 +1,15 @@
+digraph OmegaTmPro {
+  graph [rankdir=LR, bgcolor="transparent"];
+  node [shape=box, style="rounded,filled", fillcolor="#eef6ff", color="#1f4f82", fontname="Segoe UI"];
+  browser [label="Navegador\nUsuario"];
+  django [label="Django templates\nFrontend adapter"];
+  grpc [label="gRPC + Protocol Buffers\nAutenticador / Mensajeria"];
+  usecases [label="Casos de uso\nRegistro, login, envío, lectura, borrado"];
+  domain [label="Dominio\nUsuarios y correos"];
+  sqlite [label="SQLite WAL\nPersistencia"];
+  browser -> django [label="HTTP"];
+  django -> grpc [label="RPC"];
+  grpc -> usecases;
+  usecases -> domain;
+  usecases -> sqlite;
+}

@@ -1,0 +1,21 @@
+{% extends "web/base.html" %}
+{% block title %}Inicio · OmegaTmPro{% endblock %}
+{% block heading %}Mensajería distribuida con gRPC{% endblock %}
+{% block content %}
+<section class="hero-card">
+  <div>
+    <h2>Correo académico con arquitectura profesional.</h2>
+    <p>OmegaTmPro implementa las reglas del proyecto en un servidor gRPC y usa Django solo como interfaz web basada en templates.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="{% url 'web:register' %}">Crear cuenta</a>
+      <a class="btn btn-secondary" href="{% url 'web:login' %}">Ingresar</a>
+    </div>
+  </div>
+</section>
+
+<section class="feature-grid">
+  <article class="card"><h3>Persistencia</h3><p>Usuarios, correos y estados leídos viven en SQLite del backend.</p></article>
+  <article class="card"><h3>Concurrencia</h3><p>El envío se protege con transacciones atómicas para evitar carreras.</p></article>
+  <article class="card"><h3>Templates</h3><p>Toda la GUI es HTML renderizado por Django sin modelos de dominio.</p></article>
+</section>
+{% endblock %}

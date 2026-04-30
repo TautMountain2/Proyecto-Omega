@@ -1,0 +1,20 @@
+{% extends "web/base.html" %}
+{% block title %}Correo · OmegaTmPro{% endblock %}
+{% block heading %}Leer correo{% endblock %}
+{% block content %}
+<section class="mail-detail">
+  <header>
+    <h2>{{ mail.asunto }}</h2>
+    <p><strong>De:</strong> {{ mail.remitente }} · <strong>Para:</strong> {{ mail.destinatario }}</p>
+    <p><strong>Fecha:</strong> {{ mail.fecha }}{% if kind == 'entrada' %} · <strong>Estado:</strong> {% if mail.leido %}Leído{% else %}No leído{% endif %}{% endif %}</p>
+  </header>
+  <div class="body-text">{{ mail.contenido|linebreaksbr }}</div>
+  <footer class="toolbar">
+    <a class="btn btn-secondary" href="{% url 'web:mailbox' kind %}">Volver</a>
+    <form method="post" action="{% url 'web:delete_mail' kind mail.idCorreo %}">
+      {% csrf_token %}
+      <button class="btn btn-danger" type="submit" data-confirm="¿Eliminar este correo?">Eliminar</button>
+    </form>
+  </footer>
+</section>
+{% endblock %}

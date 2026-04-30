@@ -1,0 +1,18 @@
+{% extends "web/base.html" %}
+{% block title %}Redactar · OmegaTmPro{% endblock %}
+{% block heading %}Redactar correo{% endblock %}
+{% block content %}
+<section class="form-card">
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    {% for field in form %}
+      <label>{{ field.label }}{{ field }}{{ field.errors }}</label>
+    {% endfor %}
+    <div class="toolbar">
+      <a class="btn btn-secondary" href="{% url 'web:dashboard' %}">Cancelar</a>
+      <button class="btn btn-primary" type="submit">Enviar</button>
+    </div>
+  </form>
+</section>
+{% endblock %}
